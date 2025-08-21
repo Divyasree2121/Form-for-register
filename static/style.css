@@ -1,0 +1,151 @@
+/* Light Mode (default) */
+:root {
+    --primary-bg-color: #ffffff;
+    --secondary-bg-color: rgba(255, 255, 255, 0.9);
+    --primary-color: #4e54c8;
+    --secondary-color: #555;
+    --button-bg-color: #4e54c8;
+    --button-hover-bg-color: #373bb3;
+    --checkmark-bg-color: #4e54c8;
+    --text-color: #333;
+    --container-shadow: rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Dark Mode Styles */
+  :root.dark {
+    --primary-bg-color: #222;
+    --secondary-bg-color: rgba(34, 34, 34, 0.9);
+    --primary-color: #8f94fb;
+    --secondary-color: #ccc;
+    --button-bg-color: #8f94fb;
+    --button-hover-bg-color: #6c79e1;
+    --checkmark-bg-color: #8f94fb;
+    --text-color: #f1f1f1;
+    --container-shadow: rgba(0, 0, 0, 0.3);
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(45deg, #4e54c8, #8f94fb, #00c6ff);
+    background-size: 400% 400%;
+    animation: gradientAnimation 5s ease infinite;
+  }
+  
+  .container {
+    text-align: center;
+    background-color: var(--secondary-bg-color);
+    border-radius: 15px;
+    box-shadow: 0 10px 20px var(--container-shadow);
+    padding: 3rem;
+    width: 80%;
+    max-width: 500px;
+    position: relative;
+    z-index: 10;
+    animation: fadeIn 1s ease-in-out;
+    color: var(--text-color);
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+  }
+  
+  p {
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+    margin-bottom: 2rem;
+  }
+  
+  .checkmark-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  
+  .checkmark {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background-color: var(--checkmark-bg-color);
+    color: white;
+    font-size: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: checkmarkAnimation 1s ease-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  .btn-primary {
+    background-color: var(--button-bg-color);
+    border: none;
+    padding: 0.7rem 2rem;
+    font-size: 1rem;
+    color: white;
+    border-radius: 10px;
+    transition: 0.3s ease;
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--button-hover-bg-color);
+  }
+  
+  .mode-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  
+  .mode-toggle:hover {
+    color: var(--secondary-color);
+  }
+  
+  @keyframes checkmarkAnimation {
+    0% {
+      transform: scale(0);
+    }
+    50% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  
+  @keyframes gradientAnimation {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
